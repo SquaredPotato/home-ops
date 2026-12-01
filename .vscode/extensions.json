@@ -1,8 +1,9 @@
 {
   "recommendations": [
     "blueglassblock.better-json5",
-    "irongeek.vscode-env",
     "redhat.vscode-yaml",
-    "signageos.signageos-vscode-sops"
+    "signageos.signageos-vscode-sops",
+    "tamasfe.even-better-toml",
+    "hverlin.mise-vscode"
   ]
 }

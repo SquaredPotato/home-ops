@@ -1,0 +1,153 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-instance
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-instance
+      ref:
+        tag: 0.64.0
+  interval: 1h
+  values:
+    commonAnnotations:
+      fluxcd.controlplane.io/reconcileArtifactEvery: 1h
+    instance:
+      components:
+        - source-controller
+        - kustomize-controller
+        - helm-controller
+        - notification-controller
+        - source-watcher
+      cluster:
+        networkPolicy: false
+        # Preset for helm/kustomize/source-controller workers, resources and Helm index caching
+        size: medium
+      sync:
+        kind: GitRepository
+        url: "#{ repository.url }#"
+        #% if repository.uses_deploy_key %#
+        pullSecret: deploy-key
+        #% endif %#
+        ref: "refs/heads/#{ repository.branch }#"
+        path: kubernetes/apps
+      commonMetadata:
+        labels:
+          app.kubernetes.io/name: flux
+      kustomize:
+        patches:
+          # Every child must set spec.patches, even to [], or the build fails for the whole tree
+          # Prepending lets a child's own patches override the HelmRelease defaults
+          - # Decrypt SOPS secrets and add defaults for all child Kustomizations
+            patch: |-
+              - op: add
+                path: /spec/decryption
+                value:
+                  provider: sops
+              - op: add
+                path: /spec/deletionPolicy
+                value: WaitForTermination
+              - op: add
+                path: /spec/patches
+                value:
+                  - patch: |-
+                      - op: add
+                        path: /spec/decryption
+                        value:
+                          provider: sops
+                      - op: add
+                        path: /spec/deletionPolicy
+                        value: WaitForTermination
+                      # Each app reads its own artifact, so dependsOn does not wait for a dependency to apply the same commit
+                      - op: add
+                        path: /spec/retryInterval
+                        value: 2m
+                      - op: add
+                        path: /spec/patches/0
+                        value:
+                          patch: |-
+                            apiVersion: helm.toolkit.fluxcd.io/v2
+                            kind: HelmRelease
+                            metadata:
+                              name: _
+                            spec:
+                              install:
+                                crds: CreateReplace
+                                strategy:
+                                  name: RetryOnFailure
+                              rollback:
+                                cleanupOnFail: true
+                              upgrade:
+                                cleanupOnFail: true
+                                crds: CreateReplace
+                                remediation:
+                                  retries: 2
+                          target:
+                            group: helm.toolkit.fluxcd.io
+                            kind: HelmRelease
+                    target:
+                      group: kustomize.toolkit.fluxcd.io
+                      kind: Kustomization
+            target:
+              group: kustomize.toolkit.fluxcd.io
+              kind: Kustomization
+              name: flux-system
+          - # Enable in-memory kustomize builds
+            patch: |
+              - op: replace
+                path: /spec/template/spec/volumes/0
+                value:
+                  name: temp
+                  emptyDir:
+                    medium: Memory
+            target:
+              kind: Deployment
+              name: kustomize-controller
+          - # Flux near OOM detection for Helm
+            patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --feature-gates=OOMWatch=true
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --oom-watch-memory-threshold=95
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --oom-watch-interval=500ms
+            target:
+              kind: Deployment
+              name: helm-controller
+          - # Disable chart digest tracking
+            patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --feature-gates=DisableChartDigestTracking=true
+            target:
+              kind: Deployment
+              name: helm-controller
+          - # Controller-level SOPS decryption
+            patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --sops-age-secret=sops-age
+            target:
+              kind: Deployment
+              name: kustomize-controller
+          - # Watch configmaps and secrets attached to HelmReleases and Kustomizations
+            patch: |-
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --watch-configs-label-selector=owner!=helm
+            target:
+              kind: Deployment
+              name: (helm-controller|kustomize-controller)
+          - # Cancel health checks on new Kustomizations revisions
+            patch: |-
+              - op: add
+                path: /spec/template/spec/containers/0/args/-
+                value: --feature-gates=CancelHealthCheckOnNewRevision=true
+            target:
+              kind: Deployment
+              name: kustomize-controller

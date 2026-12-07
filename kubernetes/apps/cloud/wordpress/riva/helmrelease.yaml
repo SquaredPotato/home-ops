@@ -13,6 +13,9 @@ spec:
     wordpressConfigureCache: true
     wordpressScheme: https
     wordpressHost: "riva-va.nl"
+    extraEnvVars:
+      - name: WP_AUTO_UPDATE_CORE
+        value: "true"
     service:
       type: ClusterIP
     persistence:

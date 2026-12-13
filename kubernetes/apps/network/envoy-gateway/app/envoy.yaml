@@ -204,11 +204,11 @@ spec:
     xForwardedFor:
       numTrustedHops: 1
   connection:
-    bufferLimit: 4Mi
+    bufferLimit: 64Mi
     maxAcceptPerSocketEvent: 0
   http2:
-    initialStreamWindowSize: 512Ki
-    initialConnectionWindowSize: 8Mi
+    initialStreamWindowSize: 32Mi
+    initialConnectionWindowSize: 64Mi
     onInvalidMessage: TerminateStream
   http3: {}
   targetSelectors:
@@ -218,6 +218,7 @@ spec:
   timeout:
     http:
       requestReceivedTimeout: 0s
+      idleTimeout: 7200s
   tls:
     minVersion: "1.2"
     alpnProtocols:

@@ -1,0 +1,30 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app user-apps-seerr
+  namespace: &namespace media
+spec:
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  path: ./kubernetes/apps/media/seerr/app
+  dependsOn:
+    - name: cluster-apps-longhorn
+      namespace: storage
+    - name: cluster-apps-cloudnative-pg-cluster
+      namespace: database
+    - name: user-apps-sonarr
+      namespace: media
+    - name: user-apps-radarr
+      namespace: media
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: *namespace
+  wait: true
+  interval: 1h
+  retryInterval: 1m
+  timeout: 5m

@@ -6,6 +6,10 @@ on:
   pull_request:
     branches:
       - main
+  push: # Renovate auto-merges when checks are successful
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}

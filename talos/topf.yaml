@@ -82,3 +82,15 @@ nodes:
       longhornDiskSelector: 'disk.transport == "nvme"'
       macAddr: "a4:bb:6d:71:c0:be"
       mtu: 1500
+  - <<: *workerNode
+    host: "mizu-23"
+    ip: "10.0.2.23"
+    platform: nocloud
+    schematicId: "@ProxmoxSchematic.yaml.tpl"
+    data:
+      kernelModules: [ "vfio_pci", "uio_pci_generic", "nvme_tcp", "ublk_drv", "nvidia", "nvidia_uvm", "nvidia_drm", "nvidia_modeset" ]
+      vlanIP: "10.0.4.23"
+      installDiskSelector: 'disk.dev_path == "/dev/vda"'
+      longhornDiskSelector: 'disk.dev_path == "/dev/vdb"'
+      macAddr: "bc:24:11:f5:04:1c"
+      mtu: 1500

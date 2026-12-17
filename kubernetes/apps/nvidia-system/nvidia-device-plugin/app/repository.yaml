@@ -4,6 +4,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: nvidia-device-plugin
+  namespace: nvidia-system
 spec:
   interval: 15m
   layerSelector:

@@ -105,10 +105,11 @@ spec:
               requests:
                 cpu: 100m
                 memory: 1Gi
+                nvidia.com/gpu: 1
 
       microservices:
-        replicas: 2
-        strategy: RollingUpdate
+        replicas: 1
+        strategy: Recreate
         pod:
           topologySpreadConstraints:
             - maxSkew: 1
@@ -131,8 +132,8 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/immich-app/immich-server
-              tag: *immich-version
+              repository: ghcr.io/immich-app/immich-machine-learning
+              tag: v3.4.3-cuda
             envFrom:
               - configMapRef:
                   name: immich

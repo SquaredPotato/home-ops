@@ -134,8 +134,8 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.3-cuda
+              repository: ghcr.io/immich-app/immich-server
+              tag: *immich-version
             envFrom:
               - configMapRef:
                   name: immich
@@ -200,7 +200,7 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: *immich-version
+              tag: v3.4.3-cuda
             envFrom:
               - configMapRef:
                   name: immich

@@ -106,6 +106,8 @@ spec:
                 cpu: 100m
                 memory: 1Gi
                 nvidia.com/gpu: 1
+              limits:
+                nvidia.com/gpu: 1
 
       microservices:
         replicas: 1

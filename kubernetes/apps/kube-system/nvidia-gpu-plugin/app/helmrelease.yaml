@@ -13,7 +13,7 @@ spec:
   values:
     image:
       repository: nvcr.io/nvidia/k8s-device-plugin
-      tag: v0.20.1
+      tag: v0.20.2
     nfd: # we already have node-feature-discovery
       enabled: false
     runtimeClassName: nvidia

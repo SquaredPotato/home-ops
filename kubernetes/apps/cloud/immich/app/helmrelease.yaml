@@ -107,7 +107,7 @@ spec:
                 memory: 1Gi
 
       microservices:
-        replicas: 1
+        replicas: 2
         strategy: Recreate
         pod:
           topologySpreadConstraints:
@@ -172,7 +172,7 @@ spec:
                 gpu.intel.com/i915: 1
 
       machine-learning:
-        replicas: 2
+        replicas: 1
         strategy: RollingUpdate
         pod:
           topologySpreadConstraints:

@@ -5,5 +5,5 @@ name: longhorn-data
 provisioning:
   diskSelector:
     match: {{ .Node.Data.longhornDiskSelector }}
-  minSize: 300GiB
+  minSize: 80GiB
   maxSize: 600GiB

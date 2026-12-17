@@ -5,5 +5,5 @@ metadata:
   name: nvidia-system
   labels:
     pod-security.kubernetes.io/enforce: privileged
-    pod-security.kubernetes.io/enforce-version: v1.37.2
+    pod-security.kubernetes.io/enforce-version: v1.37
 

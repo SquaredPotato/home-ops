@@ -5,7 +5,10 @@ metadata:
   name: &app cluster-apps-nvidia-nfd-plugin
   namespace: &ns nvidia-system
 spec:
-  path: ./kubernetes/apps/nvidia-system/nvidia-device-plugin
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  path: ./kubernetes/apps/nvidia-system/nvidia-device-plugin/app
   prune: true
   sourceRef:
     kind: GitRepository
@@ -14,6 +17,4 @@ spec:
   targetNamespace: *ns
   interval: 30m
   timeout: 3m
-  commonMetadata:
-    labels:
-      app.kubernetes.io/name: *app
+

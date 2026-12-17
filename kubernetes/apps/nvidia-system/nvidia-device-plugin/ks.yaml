@@ -5,7 +5,7 @@ metadata:
   name: &app cluster-apps-nvidia-nfd-plugin
   namespace: &ns nvidia-system
 spec:
-  path: ./kubernetes/apps/nvidia-system/nvidia-device-plugin/app
+  path: ./kubernetes/apps/nvidia-system/nvidia-device-plugin
   prune: true
   sourceRef:
     kind: GitRepository

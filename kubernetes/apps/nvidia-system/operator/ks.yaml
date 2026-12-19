@@ -2,11 +2,13 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app cluster-apps-nvidia-gpu-plugin
-  namespace: &ns kube-system
+  name: &app cluster-apps-nvidia-gpu-operator
+  namespace: &ns nvidia-system
 spec:
-  path: ./kubernetes/apps/kube-system/nvidia-gpu-plugin
+  path: ./kubernetes/apps/nvidia-system/operator/app
   prune: true
+  dependsOn:
+    - cluster-apps-nvidia-nfd-plugin
   sourceRef:
     kind: GitRepository
     name: flux-system

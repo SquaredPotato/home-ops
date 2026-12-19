@@ -250,6 +250,8 @@ spec:
                 port: *server-port
 
     persistence:
+      tmp:
+        type: emptyDir
       time:
         enabled: true
         type: hostPath
@@ -318,6 +320,9 @@ spec:
         existingClaim: immich-machine-learning
         advancedMounts:
           machine-learning:
+            app:
+              - path: /cache
+          server:
             app:
               - path: /cache
       backups:

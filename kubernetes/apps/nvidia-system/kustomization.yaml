@@ -6,4 +6,4 @@ namespace: nvidia-system
 resources:
   - ./namespace.yaml
   - ./nvidia-device-plugin
-  - ./operator
+#  - ./operator

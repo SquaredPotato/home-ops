@@ -17,11 +17,15 @@ spec:
     driver:
       enabled: false
     toolkit:
-      enabled: false
+      enabled: true
+      installDir: /var/lib/nvidia
     hostPaths:
       driverInstallDir: /usr/local
     nfd: # nfd and gfd already provided by nvidia-device-plugin
       enabled: false
     gfd:
       enabled: false
+    cdi:
+      enabled: true
+      nriPluginEnabled: true
     cleanupCRD: true

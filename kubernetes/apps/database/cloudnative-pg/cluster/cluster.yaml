@@ -9,7 +9,7 @@ metadata:
     kyverno.io/ignore: "true"
 spec:
   instances: 3
-  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-202612140810-system-bookworm
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-system-bookworm
   enableSuperuserAccess: true
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover

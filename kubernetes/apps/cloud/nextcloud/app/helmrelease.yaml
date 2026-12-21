@@ -30,8 +30,8 @@ spec:
     nextcloud:
       host: next.${SECRET_DOMAIN}
       securityContext:
-        runAsUser: &uid 101000
-        runAsGroup: &gid 101000
+        runAsUser: &uid 1000
+        runAsGroup: &gid 1000
         runAsNonRoot: true
         readOnlyRootFilesystem: false
       extraEnv:

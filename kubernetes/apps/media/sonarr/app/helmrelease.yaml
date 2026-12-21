@@ -28,7 +28,7 @@ spec:
               tag: 5.0.0.3190@sha256:fe7ae20ae8230a13bf1cc6998cc322fbbc7c58b1fb898bf73e8beda7c98f8843
             env:
               COMPlus_EnableDiagnostics: "0"
-              SONARR__SERVER__ALLOWEDHOSTS: "*.${SECRET_DOMAIN}, sonarr.media.svc.cluster.local, sonarr"
+              SONARR__SERVER__ALLOWEDHOSTS: "*.${SECRET_DOMAIN}, sonarr.media.svc.cluster.local, sonarr, sonarr.media"
               SONARR__UPDATE__BRANCH: develop
               SONARR__AUTH__METHOD: External
               SONARR__AUTH__REQUIRED: DisabledForLocalAddresses

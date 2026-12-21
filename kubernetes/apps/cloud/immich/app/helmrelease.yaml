@@ -197,7 +197,7 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.3-cuda
+              tag: v4.0.1-cuda
             envFrom:
               - configMapRef:
                   name: immich

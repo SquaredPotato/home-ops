@@ -50,7 +50,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
-                    host: *app
+                    httpHeaders:
+                      - name: Host
+                        value: *app
               readiness:
                 enabled: true
                 custom: true
@@ -58,7 +60,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
-                    host: *app
+                    httpHeaders:
+                      - name: Host
+                        value: *app
                   periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
@@ -70,7 +74,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
-                    host: *app
+                    httpHeaders:
+                      - name: Host
+                        value: *app
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

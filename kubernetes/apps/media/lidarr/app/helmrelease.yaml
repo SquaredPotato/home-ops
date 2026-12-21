@@ -51,7 +51,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
-                    host: *app
+                    httpHeaders:
+                      - name: Host
+                        value: *app
                   initialDelaySeconds: 60
                   periodSeconds: 30
                   timeoutSeconds: 1

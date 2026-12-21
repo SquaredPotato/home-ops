@@ -28,7 +28,7 @@ spec:
               tag: 5.0.0.3190@sha256:fe7ae20ae8230a13bf1cc6998cc322fbbc7c58b1fb898bf73e8beda7c98f8843
             env:
               COMPlus_EnableDiagnostics: "0"
-              SONARR__SERVER__ALLOWEDHOSTS: "*.${SECRET_DOMAIN}, 0.0.0.0"
+              SONARR__SERVER__ALLOWEDHOSTS: "*.${SECRET_DOMAIN}, sonarr.media.svc.cluster.local"
               SONARR__UPDATE__BRANCH: develop
               SONARR__AUTH__METHOD: External
               SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
@@ -47,6 +47,10 @@ spec:
                   periodSeconds: 30
                   timeoutSeconds: 5
                   failureThreshold: 5
+                  httpGet:
+                    path: /ping
+                    port: *port
+                    host: *app
               readiness:
                 enabled: true
                 custom: true
@@ -54,6 +58,7 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
+                    host: *app
                   periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
@@ -62,6 +67,10 @@ spec:
                 spec:
                   failureThreshold: 30
                   periodSeconds: 10
+                  httpGet:
+                    path: /ping
+                    port: *port
+                    host: *app
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

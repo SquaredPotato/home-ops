@@ -28,7 +28,7 @@ spec:
               tag: 7.1.1.11035@sha256:413f77b7d1620fab6cf6910f1872d86326d0f18bb6eef9c5c98cdbb497670a2c
             env:
               COMPlus_EnableDiagnostics: "0"
-              RADARR__SERVER__ALLOWEDHOSTS: "*.${SECRET_DOMAIN}, 0.0.0.0"
+              RADARR__SERVER__ALLOWEDHOSTS: "*.${SECRET_DOMAIN}, radarr.media.svc.cluster.local"
               RADARR__UPDATE__BRANCH: develop
               RADARR__AUTH__METHOD: External
               RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
@@ -49,6 +49,7 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
+                    host: *app
                   initialDelaySeconds: 30
                   periodSeconds: 10
                   timeoutSeconds: 1

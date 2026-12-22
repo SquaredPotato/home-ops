@@ -15,19 +15,6 @@ spec:
     gfd:
       enabled: true
     runtimeClassName: nvidia
-    config:
-      map:
-        default: |-
-          version: v1
-          flags:
-            migStrategy: none
-          sharing:
-            timeSlicing:
-              renameByDefault: false
-              failRequestsGreaterThanOne: false
-              resources:
-                - name: nvidia.com/gpu
-                  replicas: 4
     affinity:
       nodeAffinity: # Had to be modified because NFD added a different label from the default for me
         requiredDuringSchedulingIgnoredDuringExecution:

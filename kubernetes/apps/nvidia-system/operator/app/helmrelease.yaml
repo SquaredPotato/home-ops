@@ -29,3 +29,6 @@ spec:
       enabled: true
       nriPluginEnabled: true
     cleanupCRD: true
+    devicePlugin:
+      config:
+        name: time-slicing-config-all

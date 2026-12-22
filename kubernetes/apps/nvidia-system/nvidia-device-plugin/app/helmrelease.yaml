@@ -27,7 +27,7 @@ spec:
               failRequestsGreaterThanOne: false
               resources:
                 - name: nvidia.com/gpu
-                  replicas: 2
+                  replicas: 4
     affinity:
       nodeAffinity: # Had to be modified because NFD added a different label from the default for me
         requiredDuringSchedulingIgnoredDuringExecution:

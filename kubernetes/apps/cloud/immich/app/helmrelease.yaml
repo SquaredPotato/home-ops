@@ -175,13 +175,13 @@ spec:
         replicas: 1
         strategy: RollingUpdate
         pod:
-          topologySpreadConstraints:
-            - maxSkew: 1
-              topologyKey: kubernetes.io/hostname
-              whenUnsatisfiable: DoNotSchedule
-              labelSelector:
-                matchLabels:
-                  app.kubernetes.io/controller: machine-learning
+#          topologySpreadConstraints:
+#            - maxSkew: 1
+#              topologyKey: kubernetes.io/hostname
+#              whenUnsatisfiable: DoNotSchedule
+#              labelSelector:
+#                matchLabels:
+#                  app.kubernetes.io/controller: machine-learning
           securityContext:
             runAsNonRoot: false
             runAsUser: 1000

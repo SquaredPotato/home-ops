@@ -7,9 +7,6 @@ metadata:
 spec:
   path: ./kubernetes/apps/nvidia-system/operator/app
   prune: true
-  dependsOn:
-    - name: cluster-apps-nvidia-nfd-plugin
-      namespace: *ns
   sourceRef:
     kind: GitRepository
     name: flux-system

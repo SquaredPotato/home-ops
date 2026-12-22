@@ -22,13 +22,14 @@ spec:
     hostPaths:
       driverInstallDir: /usr/local
     nfd: # nfd and gfd already provided by nvidia-device-plugin
-      enabled: false
+      enabled: true
     gfd:
-      enabled: false
+      enabled: true
     cdi:
       enabled: true
       nriPluginEnabled: true
     cleanupCRD: true
     devicePlugin:
       config:
+        default: any
         name: time-slicing-config-all

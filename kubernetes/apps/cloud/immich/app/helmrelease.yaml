@@ -221,9 +221,9 @@ spec:
               requests:
                 cpu: 100m
                 memory: 1Gi
-                nvidia.com/gpu: 1
+                nvidia.com/gpu.shared: 1
               limits:
-                nvidia.com/gpu: 1
+                nvidia.com/gpu.shared: 1
                 memory: 6Gi
     service:
       server:

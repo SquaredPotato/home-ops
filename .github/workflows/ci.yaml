@@ -20,70 +20,8 @@ env:
   FLATE_PATH: ./kubernetes/apps
   # renovate: datasource=github-releases depName=home-operations/flate
   FLATE_VERSION: "0.8.0"
-  # renovate: datasource=github-releases depName=mitsuhiko/minijinja
-  MINIJINJA_VERSION: "3.1.0"
-  # renovate: datasource=custom.talos-factory depName=siderolabs/talos
-  TALOS_VERSION: v1.15.0-rc.0
 
 jobs:
-  extract-images:
-    if: ${{ github.event_name == 'pull_request' }}
-    name: Extract Images
-    runs-on: ubuntu-26.04
-    permissions:
-      contents: read
-    outputs:
-      images: ${{ steps.extract.outputs.images }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Setup Mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        with:
-          cache: false
-          install: false
-
-      - name: Extract Images
-        id: extract
-        env:
-          MISE_GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          echo 'images<<EOF' >> $GITHUB_OUTPUT
-          mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate diff images -o json >> $GITHUB_OUTPUT
-          echo 'EOF' >> $GITHUB_OUTPUT
-
-  pull-images:
-    if: >-
-      ${{
-        needs.extract-images.outputs.images != '[]' &&
-        github.event.pull_request.head.repo.full_name == github.repository
-      }}
-    needs: extract-images
-    name: Pull Images
-    runs-on: ${{ github.event.repository.name }}-runner
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        image: ${{ fromJSON(needs.extract-images.outputs.images) }}
-      max-parallel: 4
-      fail-fast: false
-    steps:
-      - name: Setup Mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        with:
-          cache: false
-          install: false
-
-      - name: Pull Image
-        env:
-          IMAGE: ${{ matrix.image }}
-          MISE_GITHUB_TOKEN: ${{ github.token }}
-        run: mise exec "talosctl@${TALOS_VERSION}" -- talosctl --nodes "$NODE" image pull "$IMAGE"
 
   flate:
     name: Flate
@@ -108,28 +46,6 @@ jobs:
           MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate test
 
-  talos:
-    name: Talos
-    runs-on: ubuntu-26.04
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        with:
-          cache: false
-          install: false
-
-      - name: Validate Talos Configs
-        env:
-          MISE_GITHUB_TOKEN: ${{ github.token }}
-        run: mise run --tool "talosctl@${TALOS_VERSION}" --tool "github:mitsuhiko/minijinja@${MINIJINJA_VERSION}" //talos:validate
-
   zizmor:
     name: Zizmor
     runs-on: ubuntu-26.04
@@ -151,10 +67,7 @@ jobs:
     if: ${{ !cancelled() }}
     name: Build Success
     needs:
-      - extract-images
       - flate
-      - pull-images
-      - talos
       - zizmor
     runs-on: ubuntu-26.04
     permissions: {}

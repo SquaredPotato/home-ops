@@ -34,23 +34,28 @@ jobs:
           patterns: kubernetes/**/*
 
   flate:
-    if: ${{ needs.filter.outputs.changed-files != '[]' }}
-    needs: filter
     name: Flate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
 
-      - name: Install Flate
-        uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
+      - name: Setup Mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+          install: false
 
+      # --base never renders the FluxInstance root layer, so shared components are only checked by a full run
       - name: Run Flate
-        id: flate
-        run: flate test all -p ./kubernetes/flux/cluster
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate test --all
 
   success:
     if: ${{ !cancelled() }}

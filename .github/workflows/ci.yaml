@@ -19,7 +19,7 @@ permissions:
 env:
   FLATE_PATH: ./kubernetes/apps
   # renovate: datasource=github-releases depName=home-operations/flate
-  FLATE_VERSION: "0.8.0"
+  FLATE_VERSION: v0.8.2
 
 jobs:
 

@@ -8,4 +8,4 @@ components:
 resources:
   - ./namespace.yaml
 #  - ./nvidia-device-plugin/ks.yaml
-  - ./operator/ks.yaml
+#  - ./operator/ks.yaml

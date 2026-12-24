@@ -44,7 +44,7 @@ caching:
   prefetchExpires: 2h
 
 blocking:
-  denyLists:
+  denylists:
     platforms:
       - https://raw.githubusercontent.com/jmdugan/blocklists/master/corporations/facebook/all-but-whatsapp
       - https://ente.dev/api/blocklist/tiktok
@@ -104,7 +104,7 @@ blocking:
       - https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Spam/hosts
       - https://v.firebog.net/hosts/static/w3kbl.txt
 
-  allowLists:
+  allowlists:
     ads:
       - https://raw.githubusercontent.com/mmotti/pihole-regex/master/whitelist.list
       - https://gist.github.com/captainhook/9eb4132d6e58888e37c6bc6c73dd4e60/raw/34caa169dccbb5814b08abe224e01ebdb7cedd67/SpotifyWhitelist

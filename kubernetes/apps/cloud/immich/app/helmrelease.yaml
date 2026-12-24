@@ -175,13 +175,13 @@ spec:
         replicas: 1
         strategy: RollingUpdate
         pod:
-#          topologySpreadConstraints:
-#            - maxSkew: 1
-#              topologyKey: kubernetes.io/hostname
-#              whenUnsatisfiable: DoNotSchedule
-#              labelSelector:
-#                matchLabels:
-#                  app.kubernetes.io/controller: machine-learning
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: DoNotSchedule
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/controller: machine-learning
           securityContext:
             runAsNonRoot: false
             runAsUser: 1000
@@ -197,16 +197,16 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v4.0.1-cuda
+              tag: v4.0.1
             envFrom:
               - configMapRef:
                   name: immich
             env:
               TRANSFORMERS_CACHE: /cache
               IMMICH_PORT: &maching-learning-port 3003
-              MACHINE_LEARNING_MODEL_REVISION: 'v2'
-              MACHINE_LEARNING_MODEL_TTL: '0'
-              MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL: ViT-SO400M-16-SigLIP2-384__webli
+#              MACHINE_LEARNING_MODEL_REVISION: 'v2'
+#              MACHINE_LEARNING_MODEL_TTL: '0'
+#              MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL: ViT-SO400M-16-SigLIP2-384__webli
             probes:
               startup:
                 enabled: true
@@ -221,9 +221,9 @@ spec:
               requests:
                 cpu: 100m
                 memory: 1Gi
-                nvidia.com/gpu.shared: 1
+                gpu.intel.com/i915: 1
               limits:
-                nvidia.com/gpu.shared: 1
+                gpu.intel.com/i915: 1
                 memory: 6Gi
     service:
       server:

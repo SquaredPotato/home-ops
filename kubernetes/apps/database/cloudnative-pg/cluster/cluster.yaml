@@ -25,6 +25,12 @@ spec:
       - key: "node-role.kubernetes.io/control-plane"
         operator: "Exists"
   postgresql:
+    # Commits wait for one replica. Writes only pause when both replicas are down
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: required
+      failoverQuorum: true
     parameters:
       max_connections: "600"
       shared_buffers: 512MB
@@ -42,7 +48,7 @@ spec:
       enabled: true
       parameters:
         barmanObjectName: production
-        serverName: &currentCluster production-v1
+        serverName: &currentCluster production-v19
 ## Note: previousCluster needs to be set to the name of the previous
 ## cluster when recovering from an existing cnpg cluster
 #  bootstrap:
